@@ -1,110 +1,88 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Mustard SMP store</title>
-<meta name="description" content="Ranks and Mustard Gems for Mustard SMP, a Java survival server for grinding, teams, raids and fights.">
-<meta property="og:title" content="Mustard SMP store"><meta property="og:description" content="Ranks and Mustard Gems for Mustard SMP."><meta property="og:type" content="website">
+<meta name="description" content="Ranks and Mustard Gems for Mustard SMP, a Java survival server.">
+<meta property="og:title" content="Mustard SMP store"><meta property="og:description" content="Ranks and Mustard Gems for Mustard SMP."><meta property="og:type" content="website"><meta property="og:image" content="https://store.mustardsmp.net/img/town.webp">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/icon.png">
 <style>
-@font-face{font-family:"Jersey 10";src:url(fonts/jersey-10.woff2) format("woff2");font-display:swap}@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--sky:#8BB1FF;--dirt:#4A3221;--deep:#2B2B31;--ink:#1B120A;--must:#FFC61A;--hot:#FF9D33;--xhot:#FF7A45;--t:#FFF7E3;--pix:"Jersey 10",Impact,sans-serif;--g:max(20px,11.6vw)}
-*{box-sizing:border-box;min-width:0}
-body{color-scheme:dark;margin:0;background:var(--deep);color:var(--t);font:400 17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:.9;margin:0;text-wrap:balance}h1,h2{font-size:clamp(56px,6.2vw,92px)}h3{font-size:44px}
-p{margin:0 0 .9em;max-width:60ch}ul{margin:0;padding:0;list-style:none}a{color:inherit;text-underline-offset:3px}
-button,.b{font:400 28px/1 var(--pix);border:3px solid var(--ink);border-radius:0;background:var(--must);color:var(--ink);padding:9px 18px 11px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 3px 3px #FFE98A,inset -3px -3px #C98500}
-button:hover,.b:hover{background:#FFD652}button:active{box-shadow:inset 3px 3px #C98500,inset -3px -3px #FFE98A}:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.note{background:var(--ink);font-size:14px;text-align:center;padding:6px 16px}
-header{background:var(--sky);color:var(--ink)}header>div{padding:12px var(--g);display:flex;align-items:center;gap:0 30px;flex-wrap:wrap}header img{width:150px}
-nav{display:flex;gap:0 26px;flex-wrap:wrap}nav a{font:400 30px/1 var(--pix);text-decoration:none;padding:10px 0 8px;border-bottom:4px solid transparent}nav a:hover,nav a[aria-current]{border-color:var(--ink)}#open{margin-left:auto}
-.home header img{display:none}
-.pic{width:100%}.hero{position:relative;background:var(--sky)}.hero p{position:absolute;left:11.6%;top:27%;width:32ch;font-size:clamp(17px,1.5vw,24px);font-weight:500;line-height:1.4;color:var(--ink)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.dirt{background:var(--dirt)}.deep{background:var(--deep)}.in{padding:0 var(--g)}
-.cols{display:grid;padding:0 10vw}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
-.it{padding:0 1.6vw;display:flex;flex-direction:column}.it h3 a{text-decoration:none}.it h3 a:hover{text-decoration:underline;text-decoration-thickness:4px}.it .th{display:none}
-.it p{margin:.5em 0 .7em}.pr{font:400 40px/1 var(--pix);margin:auto 0 14px!important}.pr small{font:500 16px Onest,sans-serif}
-.mustard-plus{color:var(--must)}.mustard-hot{color:var(--hot)}.mustard-extra-hot{color:var(--xhot)}
-.more{margin-top:12px;align-self:center}.li li{padding-left:20px;position:relative;margin:.45em 0}.li li:before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:currentColor}.it .li{margin-bottom:22px}
-.lead{padding:0 var(--g) 10px}.lead p{margin:.6em 0 0;font-size:19px}
-.under{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:5vw;padding:64px var(--g) 76px;align-items:start}
-.menu img{image-rendering:pixelated;width:100%}.pl{font:400 28px/1 var(--pix);margin-top:20px}.pl li{display:flex;align-items:end;gap:8px;padding:5px 0}.pl i{flex:1;border-bottom:4px dotted #67676F;margin-bottom:5px}.pl b{font-weight:400;color:var(--must)}
-.qa{columns:2;column-gap:6vw;margin-top:34px}.qa>div{break-inside:avoid;margin-bottom:30px}.qa h3{font-size:34px;margin-bottom:.25em}.qa p{margin:0}
-.pg{padding-top:56px;padding-bottom:72px}.sk{background:var(--sky);color:var(--ink)}
-.one{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:56px var(--g) 80px;align-items:start}.one h1{margin-bottom:.2em}.one h2{font-size:38px;margin:1em 0 .35em}.one .big{font-size:20px}.one .pr{font-size:60px;margin:.5em 0 .3em!important}
-footer{background:#111114;padding:34px var(--g);font-size:15px}footer p{max-width:80ch}.bed{height:84px;background:#111114 url(img/bed-pc.webp) 50% 0/auto 100%;image-rendering:pixelated}.tb{background:#fff;color:#333;font-size:14px;padding:16px var(--g)}
-.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.6);display:none;justify-content:flex-end}.sheet.on{display:flex}.sheet>div{color-scheme:light;background:#C6C6C6;color:#26262A;width:min(460px,100%);height:100%;padding:24px;overflow:auto;display:flex;flex-direction:column;box-shadow:inset 5px 5px #fff,inset -5px -5px #555}
-.row{display:flex;gap:14px;align-items:center;margin:14px 0}.row div{width:84px;height:84px;flex:none;background:#8B8B8B;box-shadow:inset 4px 4px #373737,inset -4px -4px #fff;display:grid;place-items:center}.row div img{max-width:60px;max-height:60px}.row span{flex:1;font:400 30px/.95 var(--pix)}.row small{display:block;font:500 15px/1.4 Onest,sans-serif;margin-top:4px}
-.x{background:none;color:inherit;border:0;box-shadow:none;font:500 16px Onest,sans-serif;text-decoration:underline;padding:8px;min-height:44px}.x:hover{background:#B2B2B2}
-@media(max-width:1000px){.c4{grid-template-columns:1fr 1fr;gap:44px 0;padding:0 5vw}.under,.one{grid-template-columns:1fr;gap:40px}}
-@media(max-width:760px){:root{--g:20px}.home header>div{padding-bottom:0;flex-wrap:nowrap}.home nav a:first-child{display:none}header>div{padding:10px 16px;gap:4px 12px}header img{width:116px}nav{order:3;width:100%;justify-content:space-between;gap:0}.home nav{order:0;width:auto;flex:1;gap:0 13px;justify-content:flex-start;flex-wrap:nowrap}nav a{font-size:26px}#open{padding:7px 12px 9px;font-size:24px;min-height:46px}
-.hero p{position:static;width:auto;background:var(--dirt);color:var(--t);margin:0;padding:0 20px 34px;font-size:19px;max-width:none}
-.cols.c3,.cols.c4{grid-template-columns:1fr;gap:38px;padding:0 20px}.it{padding:0;display:grid;grid-template-columns:92px 1fr;column-gap:18px}.it>*{grid-column:2}.it .th{display:grid;place-items:center;grid-column:1;grid-row:1/4;align-self:start}.it .th img{max-height:116px}.it .pr{margin:0 0 12px!important}.it .li{grid-column:1/3;order:9;margin:16px 0 0}.it .more{justify-self:start}
-.qa{columns:1}.under{padding:48px 20px 56px}.pl{font-size:26px}.one{padding:0 0 60px}.one>div{padding:0 20px}.pg{padding-top:40px;padding-bottom:56px}}
-@media(max-width:760px){.gemshelf{display:none}.gemtop{padding-top:34px;padding-bottom:26px}}
-.fine{font-size:15px;margin:0 0 10px}.nm{display:block;font-weight:500;margin:14px 0 4px}#name{width:100%;min-height:50px;padding:8px 12px;font:400 18px Onest,sans-serif;border:3px solid #26262A;border-radius:0;background:#fff;color:#1B120A}.err{color:#8E1500;font-weight:500;margin:10px 0 0}#pay{width:100%;margin-top:14px}button:disabled{background:#A9A08A;box-shadow:none;cursor:default}.sheet button:focus-visible,.sheet input:focus-visible{outline-color:#1B120A}
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1B120A;--soft:#5E554C;--line:#DDD9D4;--must:#FFC61A;--sky:#B7D0FF;--chat:#2A2521;--g:max(20px,calc(50vw - 580px))}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif}
+img{display:block;max-width:100%}p,h1,h2,h3,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}
+h2{font-size:clamp(34px,4vw,46px);font-weight:750;letter-spacing:-.025em;line-height:1.1}h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+button{font:650 17px/1 Onest,sans-serif;background:var(--must);color:var(--ink);border:0;border-radius:0;min-height:50px;padding:0 20px;cursor:pointer}
+button:hover{background:#F2B500}button[aria-pressed=true]{background:var(--ink);color:#fff}button:disabled{background:#E8E5E1;color:#6B635B;cursor:default}
+:focus-visible{outline:3px solid #1F5FD6;outline-offset:3px}
+.note{background:var(--ink);color:#fff;font-size:15px;text-align:center;padding:8px 20px}
+header{position:sticky;top:0;z-index:2;background:#fff;padding:0 var(--g);height:68px;display:flex;align-items:center;gap:30px}
+header img{width:40px;height:40px}
+nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;font-weight:550;padding:10px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:2px}header button{min-height:44px}
+.town{width:100%;aspect-ratio:2400/752;object-fit:cover;background:#A9C8FF}
+section{padding:72px var(--g) 0}.lead{color:var(--soft);font-size:18px;max-width:58ch;margin-top:10px}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:32px}.rank{display:grid;grid-template-rows:subgrid;grid-row:span 10}
+.art{background:var(--sky);display:grid;place-items:end center;height:250px;padding-top:26px}.art img{height:212px;width:auto;object-fit:contain}
+.rank h3{margin-top:20px;font-size:24px}.pr{font-size:17px;color:var(--soft);margin:2px 0 16px}.pr b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.chat{background:var(--chat);color:#fff;font-weight:550;padding:9px 14px;margin-top:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.plus{color:#FFFF55}.hot{color:#FFAA00}.extra{background:linear-gradient(90deg,#ffee33,#ff7700);-webkit-background-clip:text;background-clip:text;color:transparent}
+.perks{margin-top:6px;display:grid;grid-template-rows:subgrid;grid-row:span 5}.perks div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.perks dt{color:var(--soft);flex:none}.perks dd{text-align:right;font-weight:550}
+.gems{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}.gem .art{height:200px;padding:0;place-items:center}.gem .art img{height:auto;max-height:158px;max-width:80%}.gem h3{margin-top:16px}.gem button{width:100%}
+.spend{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px;margin-top:64px;align-items:start}.spend h3{font-size:26px}.spend p{color:var(--soft);margin-top:10px}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.list b{font-weight:650}
+.help{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px;align-items:start}details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;line-height:1;font-weight:400}details[open] summary:after{content:"\2212"}details p{padding:0 40px 20px 0;color:var(--soft);max-width:62ch}
+footer{margin-top:88px;padding:32px var(--g) 44px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer p{max-width:78ch;margin-bottom:10px}footer ul{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:18px}
+.thanks{min-height:60vh}.thanks p{font-size:19px;margin:16px 0 0;max-width:56ch}.thanks a{display:inline-block;margin-top:26px;font-weight:600}
+dialog{margin:0 0 0 auto;border:0;padding:0;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--ink)}dialog::backdrop{background:rgba(27,18,10,.55)}
+.bk{min-height:100%;padding:24px;display:flex;flex-direction:column}.bk>div:first-child{display:flex;justify-content:space-between;align-items:center}.bk h2{font-size:28px}#items{flex:1;margin-top:8px}
+.row{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.row div{width:68px;height:68px;flex:none;background:var(--sky);display:grid;place-items:center}.row img{max-width:50px;max-height:54px}.row span{flex:1;font-weight:650}.row small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
+.x{background:none;font-weight:500;font-size:16px;text-decoration:underline;padding:0 8px;min-height:44px}.x:hover{background:#F1EFEC}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;padding-top:18px}.fine{font-size:15px;color:var(--soft);margin-top:8px}.nm{display:block;font-weight:600;margin-top:18px}#name{width:100%;height:50px;margin-top:6px;padding:0 14px;font:400 18px Onest,sans-serif;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}.err{color:#A3180A;font-weight:550;margin-top:10px}#pay{width:100%;margin-top:14px}
+@media(max-width:900px){.ranks{grid-template-columns:1fr;gap:48px}.rank,.perks{display:block}.rank button{width:100%}.gems{grid-template-columns:1fr 1fr;gap:36px 16px}.spend,.help{grid-template-columns:1fr}}
+@media(max-width:600px){section{padding-top:52px}header{gap:14px;height:60px}nav{gap:18px;margin:0 auto 0 4px}header button{padding:0 14px}.town{aspect-ratio:1080/790}.art{height:190px}.art img{height:158px}.gem .art{height:140px}.gem .art img{max-height:108px}.gem h3{font-size:19px}.gem button{padding:0 8px;font-size:16px}footer{margin-top:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<div class="note" id="note" hidden></div>
-<header><div><a href="#home" aria-label="Mustard SMP home"><img src="img/title.webp" alt="Mustard SMP"></a>
-<nav><a href="#home">Home</a><a href="#ranks">Ranks</a><a href="#gems">Gems</a><a href="#help">Help</a><a href="#about">About</a></nav><button id="open">Basket (0)</button></div></header>
+<p class="note" id="note" hidden></p>
+<header><a href="#home" aria-label="Mustard SMP store, top of page"><img src="img/icon.png" alt=""></a><nav><a href="#ranks">Ranks</a><a href="#gems">Gems</a><a href="#help">Help</a></nav><button id="open">Basket</button></header>
 <main id="m"></main>
-<div class="bed"></div>
-<footer><p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p><p>Under 18? Ask the person who pays the bills before you buy. Ranks renew every month until you cancel.</p><p>Payments are taken by Tebex, who sell these items for us and send your receipt. <a href="https://checkout.tebex.io/payment-history">Your purchases</a> · <a href="https://checkout.tebex.io/terms">Terms</a> · <a href="https://checkout.tebex.io/privacy">Privacy</a> · <a href="https://checkout.tebex.io/impressum">About Tebex</a></p></footer>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Basket"><div><div style="display:flex;justify-content:space-between;align-items:center"><h3>Basket</h3><button class="x" id="close">Close</button></div><div id="items" style="flex:1"></div><div id="foot"></div></div></div>
+<footer><ul><li><a href="https://checkout.tebex.io/payment-history">Your purchases</a></li><li><a href="https://checkout.tebex.io/terms">Terms</a></li><li><a href="https://checkout.tebex.io/privacy">Privacy</a></li><li><a href="https://checkout.tebex.io/impressum">About Tebex</a></li></ul><p>Payments are taken by Tebex, who sell these items for us and send your receipt. Under 18? Ask the person who pays the bills first.</p><p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+<dialog id="sheet" aria-labelledby="bt"><div class="bk"><div><h2 id="bt">Basket</h2><button class="x" id="close">Close</button></div><div id="items"></div><div id="foot"></div></div></dialog>
 <script>{
 /* SETTINGS. Set OPEN to true on launch day. Until then only the ?test address can reach the checkout.
    TOKEN is Tebex's public token, which is meant to be seen. Never put the private key here. */
 const OPEN=false,TOKEN='15py8-2ddc9cc4dd7b634170416108b51a8f6560263166';
 const TEST=new URLSearchParams(location.search).has('test'),CAN=OPEN||TEST;
 const P={
-'mustard-plus':{n:'Mustard Plus',id:7933025,m:1,s:'Earn gems wherever you are, and get a yellow name in chat.',l:['1 Mustard Gem every 5 minutes, anywhere on the server','A yellow name and a [+] tag in chat and the player list','4 homes instead of 3','You join before players with no rank when the server is full']},
-'mustard-hot':{n:'Mustard Hot',id:7933031,m:1,s:'Faster gems, plus a kit for your next fight every week.',l:['Everything in Mustard Plus','1 Mustard Gem every 4 minutes, anywhere on the server','A weekly kit: 8 golden apples, 16 ender pearls and 32 XP bottles','Coloured names on your items, from an anvil','An orange name and a [++] tag in chat and the player list','5 homes','You join before Plus when the server is full']},
-'mustard-extra-hot':{n:'Mustard Extra Hot',id:7933028,m:1,s:'The fastest gems, the biggest kit and the front of the queue.',l:['Everything in Mustard Hot','1 Mustard Gem every 3 minutes, anywhere on the server','A bigger weekly kit: 8 golden apples, 32 ender pearls, 32 XP bottles and a totem of undying','A name that fades from yellow to orange, and a [+++] tag in chat and the player list','6 homes','You join before Hot when the server is full']},
-'4000-gems':{n:'4,000 Mustard Gems',id:7933038,s:'Enough for a netherite axe, or a totem of undying.'},
-'10000-gems':{n:'10,000 Mustard Gems',id:7933043,s:'Enough for a netherite sword, or one piece of netherite armour.'},
-'20000-gems':{n:'20,000 Mustard Gems',id:7933045,s:'Enough for a netherite sword and chestplate.'},
-'40000-gems':{n:'40,000 Mustard Gems',id:7933047,s:'Enough for a full set of netherite armour.'}};
-const I={'mustard-plus':'plus','mustard-hot':'hot','mustard-extra-hot':'extra','4000-gems':'g1','10000-gems':'g2','20000-gems':'g3','40000-gems':'g4'};
+'mustard-plus':{n:'Mustard Plus',id:7933025,m:1,i:'plus',c:'plus',tag:'[+]',l:[['Free gems','1 every 5 minutes'],['Homes','4'],['Weekly kit','None'],['Coloured item names','No'],['Joining a full server','Before players with no rank']]},
+'mustard-hot':{n:'Mustard Hot',id:7933031,m:1,i:'hot',c:'hot',tag:'[++]',l:[['Free gems','1 every 4 minutes'],['Homes','5'],['Weekly kit','8 golden apples, 16 ender pearls, 32 XP bottles'],['Coloured item names','Yes'],['Joining a full server','Before Plus']]},
+'mustard-extra-hot':{n:'Mustard Extra Hot',id:7933028,m:1,i:'extra',c:'extra',tag:'[+++]',l:[['Free gems','1 every 3 minutes'],['Homes','6'],['Weekly kit','8 golden apples, 32 ender pearls, 32 XP bottles, 1 totem of undying'],['Coloured item names','Yes'],['Joining a full server','Before everyone else']]},
+'4000-gems':{n:'4,000 gems',id:7933038,i:'g1'},'10000-gems':{n:'10,000 gems',id:7933043,i:'g2'},'20000-gems':{n:'20,000 gems',id:7933045,i:'g3'},'40000-gems':{n:'40,000 gems',id:7933047,i:'g4'}};
 let bk=[],CUR='GBP',ready=0,tax=false;
-const R=Object.keys(P).slice(0,3),G=Object.keys(P).slice(3),gbp=v=>v==null?'':(CUR=='GBP'?'£':CUR+' ')+v.toFixed(2),$=i=>document.getElementById(i);
-const FAQ=[['I paid and nothing arrived','<p>Most purchases arrive within a few minutes, even if you’re offline. Give it 10 minutes, then check that you typed your Minecraft name correctly. If it’s still missing, message us on Discord with your Minecraft name and the ID on your Tebex receipt.</p>'],
-['How do I cancel a rank?','<p>Find your rank in <a href="https://checkout.tebex.io/payment-history">your Tebex payment history</a> and cancel it there. You keep the rank until the time you’ve paid for runs out.</p>'],
-['Can I move up to a better rank?','<p>Yes. Buy the better rank, then cancel the old one in your Tebex payment history, or you’ll pay for both.</p>'],
-['What do I keep when a rank ends?','<p>You keep your gems and everything you’ve bought with them. Your coloured name, tag, weekly kit, coloured item names and place in the queue stop, and your extra homes lock until you have a rank again.</p>'],
-['Can I lose things I buy?','<p>Yes, if it’s an item. Gear, totems and kit items drop when you die and can be raided, like anything else you own. Your gems and your rank are safe.</p>'],
-['Is shop gear stronger than normal gear?','<p>No. It only has enchantments you could make yourself. You can buy one of each piece a week, and nothing during a fight.</p>'],
-['Can I get gems without paying?','<p>Yes. Everyone earns 1 gem a minute in The Mustard Jar, the room under the windmill at spawn. Type /afk to go there. Everything in the gem shop costs the same for everyone.</p>'],
-['Can I buy something for a friend?','<p>Yes. Type their Minecraft name in place of yours when the store asks for it.</p>'],
-['How do refunds work?','<p>Message us on Discord if something didn’t arrive, or if someone paid without permission. A refund takes back what that payment gave.</p>']];
-
-const buy=k=>{const q=P[k];return ready==1&&q.p==null?'<p class="pr"><small>Not on sale right now</small></p>':`<p class="pr">${ready==1?gbp(q.p)+(q.m?' <small>a month</small>':''):`<small>${ready?'Price unavailable':'Loading price'}</small>`}</p><button data-add="${k}"${ready==1?'':' disabled'}>${bk.includes(k)?'In your basket':'Add to basket'}</button>`};
-const li=l=>`<ul class="li">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-const it=(k,full)=>{const q=P[k];return `<article class="it"><a class="th" href="#${k}" tabindex="-1" aria-hidden="true"><img src="img/${I[k]}-s.webp" alt=""></a><h3><a class="${k}" href="#${k}">${q.m?q.n:q.n.replace(' Mustard Gems',' gems')}</a></h3><p>${q.s}</p>${full&&q.l?li(q.l):''}${buy(k)}${q.m&&!full?`<a class="more" href="#${k}">See everything you get</a>`:''}</article>`};
-const pic=(n,alt,ph)=>`<picture>${ph?`<source media="(max-width:760px)" srcset="img/${n}-ph.webp">`:''}<img class="pic" src="img/${n}-pc.webp" alt="${alt}"></picture>`;
-const PL=[['Netherite sword or spear','10,000'],['Each piece of netherite armour','10,000'],['Mace','13,000'],['Netherite pickaxe','7,000'],['Netherite shovel','5,000'],['Netherite axe','4,000'],['Totem of undying','3,000']];
-const qa=L=>`<div class="qa">${L.map(([q,a])=>`<div><h3>${q}</h3>${a}</div>`).join('')}</div>`;
-const gems=h=>`<section class="deep"><div class="lead gemtop">${h}<p>Every gem in the ${innerWidth<=760?'pictures':'piles'} is 1,000. They all cost the same, so buy only what you need.</p></div><div class="gemshelf">${pic('gems','Four piles of 4, 10, 20 and 40 gems on a stone ledge')}</div><div class="cols c4">${G.map(k=>it(k)).join('')}</div>
-<div class="under"><div class="menu"><img src="img/shop.webp" alt="The Mustard Gems shop menu in the game"></div><div><h2 style="font-size:clamp(48px,4.6vw,68px)">What gems buy</h2><p style="margin-top:.8em">Type /shop in the game to open this menu. No money to spare? Type /afk to go to The Mustard Jar and earn a gem a minute.</p><ul class="pl">${PL.map(([a,b])=>`<li>${a}<i></i><b>${b}</b></li>`).join('')}</ul></div></div></section>`;
-const V={
-home:()=>`<section class="hero"><h1 class="vh">Mustard SMP store</h1>${pic('hero','The Mustard SMP town, with three mustard bottles on a grass ledge in front: Plus, Hot and Extra Hot',1)}<p>Grind, build a base with your mates, and fight anyone who finds it.</p></section>
-<section class="dirt"><h2 class="vh">Ranks</h2><div class="cols c3">${R.map(k=>it(k)).join('')}</div><div class="in" style="padding-top:72px"><h2>Hide your base well</h2><p style="margin:.7em 0 0;font-size:19px">There are no claims. Somebody will find you sooner or later, so keep the golden apples and pearls from your weekly kit close.</p></div></section>${pic('base','Five players in a base, with chests, furnaces and lanterns',1)}`+gems('<h2>Mustard Gems</h2>')+`<section class="deep in" style="padding-bottom:64px"><h2>Before you buy</h2>${qa(FAQ.slice(0,4))}<a class="b" style="margin-top:14px" href="#help">More help</a></section>`,
-ranks:()=>`<section class="sk"><div class="in" style="padding-top:36px"><h1>Ranks</h1><p style="margin:.6em 0 0;font-size:19px">Each rank includes everything in the one before it. Pay monthly and cancel any time.</p></div>${pic('ranks','Three mustard bottles: Plus, Hot and Extra Hot')}</section><section class="dirt" style="padding-bottom:72px"><div class="cols c3">${R.map(k=>it(k,1)).join('')}</div></section>`,
-gems:()=>gems('<h1 style="padding-top:44px">Mustard Gems</h1>'),
-help:()=>`<section class="deep in pg"><h1>Help</h1>${qa(FAQ)}</section>`,
-about:()=>`<section class="sk">${pic('fight','Players fighting outside the town gate')}</section><section class="dirt one" style="padding-top:20px"><div><h1>About Mustard SMP</h1><p class="big">Mustard SMP is a Java survival server for people who like to grind, team up and fight. It’s close to vanilla, with no claims, no in-game money and no crates.</p></div><div><p>The town at spawn is safe. Everything past the yellow line is open to fights and raids, so pick your mates and your hiding place carefully.</p><p>We first opened in July 2026. This is the relaunch, with a new town, our own plugins and a gem shop.</p><h2>Coming up</h2>${li(['Week 2: the Nether opens','Week 4: the End opens','Week 6: the map gets bigger','Hunger games events, announced on Discord'])}</div></section>`};
-const pack=k=>{const q=P[k];return `<section class="${q.m?'dirt':'deep'} one"><img class="pic" src="img/${I[k]}.webp" alt=""><div><h1 class="${k}">${q.n}</h1><p class="big">${q.s}</p>${buy(k)}<h2>What you get</h2>${q.l?li(q.l):`<p>${q.n}, added to your balance. Type /shop in the game to spend them on netherite gear, a mace or a totem of undying.</p><p>You can also earn gems by playing. They can’t be traded, swapped for cash or used on other servers.</p>`}<h2>How it arrives</h2><p>It’s added to your account by itself, usually within a few minutes. You don’t need to be online. ${q.m?'Renews every month until you cancel. ':''}For Minecraft: Java Edition.</p></div></section>`};
-const thanks=()=>`<section class="deep in pg"><h1>Thank you</h1><p style="font-size:20px;margin-top:.8em">Your purchase usually arrives within a few minutes, even if you’re offline. Tebex will email your receipt.</p><p>If it hasn’t arrived after 10 minutes, message us on Discord with your Minecraft name and the ID on your receipt.</p><a class="b" href="#home">Back to the store</a></section>`;
-V.thanks=thanks;
+const R=Object.keys(P).filter(k=>P[k].m),G=Object.keys(P).filter(k=>!P[k].m),gbp=v=>v==null?'':(CUR=='GBP'?'£':CUR+' ')+v.toFixed(2),$=i=>document.getElementById(i);
+const PL=[['Netherite sword or spear','10,000'],['Netherite armour, each piece','10,000'],['Mace','13,000'],['Netherite pickaxe','7,000'],['Netherite shovel','5,000'],['Netherite axe','4,000'],['Totem of undying','3,000']];
+const FAQ=[['I paid and nothing arrived','Purchases usually arrive within a few minutes, even if you’re offline. After 10 minutes, message us on Discord with your Minecraft name and the ID on your Tebex receipt.'],
+['How do I cancel a rank?','Cancel it in <a href="https://checkout.tebex.io/payment-history">your Tebex purchases</a>. You keep the rank until the time you’ve paid for runs out.'],
+['Can I move up to a better rank?','Yes. Buy the better one, then cancel the old one in <a href="https://checkout.tebex.io/payment-history">your Tebex purchases</a>, or you’ll pay for both.'],
+['What do I keep when a rank ends?','Your gems and everything you bought with them. Your name colour, weekly kit, coloured item names and place in the queue stop. Extra homes lock until you have a rank again.'],
+['Can I lose what I buy?','Items, yes. Gear, totems and kit items drop when you die and can be raided. Your gems and your rank are safe.'],
+['How do refunds work?','Message us on Discord if something didn’t arrive, or if someone paid without permission. A refund takes back what that payment gave.']];
+const price=k=>`<p class="pr">${ready==1?P[k].p==null?'Not on sale right now':`<b>${gbp(P[k].p)}</b>${P[k].m?' a month':''}`:ready?'Price unavailable':'Loading price'}</p>`;
+const btn=k=>{const on=bk.includes(k);return `<button data-add="${k}" aria-pressed="${on}" aria-label="${on?P[k].n+', in your basket':'Add '+P[k].n+' to basket'}"${ready==1&&P[k].p!=null?'':' disabled'}>${on?'In your basket':'Add to basket'}</button>`};
+const art=k=>`<div class="art"><img src="img/${P[k].i}-s.webp" alt=""></div>`;
+const shop=()=>`<h1 id="home"><picture><source media="(max-width:600px)" srcset="img/town-phone.webp"><img class="town" src="img/town.webp" alt="Mustard SMP store"></picture></h1>
+<section id="ranks" style="padding-top:52px"><h2>Ranks</h2><p class="lead">Paid monthly. Cancel any time.</p><div class="ranks">${R.map(k=>{const q=P[k];return `<article class="rank" id="${k}">${art(k)}<h3>${q.n}</h3>${price(k)}${btn(k)}<p class="chat"><span class="${q.c}">${q.tag} YourName</span></p><dl class="perks">${q.l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></article>`}).join('')}</div></section>
+<section id="gems"><h2>Mustard Gems</h2><p class="lead">Spend them in the game with /shop. Every pack costs the same per gem.</p><div class="gems">${G.map(k=>`<article class="gem" id="${k}">${art(k)}<h3>${P[k].n}</h3>${price(k)}${btn(k)}</article>`).join('')}</div>
+<div class="spend"><div><h3>What gems buy</h3><p>One of each a week, or two totems. Nothing is stronger than gear you could make yourself.</p><p>You can earn gems for free too. Type /afk to get 1 a minute. They can’t be traded or swapped for cash.</p></div><ul class="list">${PL.map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('')}</ul></div></section>
+<section id="help" class="help"><h2>Help</h2><div>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+const thanks=()=>`<section class="thanks"><h1><span style="font-size:46px;letter-spacing:-.025em">Thank you</span></h1><p>Your purchase usually arrives within a few minutes, even if you’re offline. Tebex will email your receipt.</p><p>Nothing after 10 minutes? Message us on Discord with your Minecraft name and the ID on your receipt.</p><a href="#home">Back to the store</a></section>`;
 const API='https://headless.tebex.io/api/',save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let name=load('name')||'',busy=false,swapped=false;
 try{bk=JSON.parse(load('basket')||'[]').filter(k=>P[k])}catch(e){bk=[]}
 const call=async(path,body)=>{const c=new AbortController(),w=setTimeout(()=>c.abort(),20000);try{const x=await fetch(API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});const j=await x.json().catch(()=>({}));if(!x.ok)throw Object.assign(new Error(j.title||x.status),{tebex:j.title||'',status:x.status});return j.data}finally{clearTimeout(w)}};
-const basket=()=>{save('basket',JSON.stringify(bk));$('open').textContent=`Basket (${bk.length})`;const rank=bk.some(k=>P[k].m);
-$('items').innerHTML=bk.length?bk.map((k,i)=>`<div class="row"><div><img src="img/${I[k]}-s.webp" alt=""></div><span>${P[k].n}<small>${gbp(P[k].p)}${P[k].m?' a month':''}</small></span><button class="x" data-rm="${i}" aria-label="Remove ${P[k].n}">Remove</button></div>`).join('')+(swapped?'<p class="fine">You only need one rank, so we swapped the other one out.</p>':''):'<p style="margin-top:1em">Your basket is empty.</p>';
-$('foot').innerHTML=bk.length&&ready==1?`<p class="pr" style="margin-top:16px!important">Total ${gbp(bk.reduce((a,k)=>a+P[k].p,0))}</p><p class="fine">${tax?'Tax is included. ':''}Tebex confirms the final price before you pay.${rank?' Your rank renews every month until you cancel.':''}</p>${CAN?`<form id="f"><label class="nm" for="name">Minecraft name (Java)</label><input id="name" name="ign" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" value="${esc(name)}"><p class="err" id="err" role="alert" hidden></p><button id="pay">Go to checkout</button></form>`:'<p><strong>The store opens on launch day.</strong> You can’t buy anything until then.</p>'}`:''};
-const show=o=>{$('sheet').classList.toggle('on',o);(o?$('close'):$('open')).focus()};
+const basket=()=>{save('basket',JSON.stringify(bk));$('open').textContent=bk.length?`Basket (${bk.length})`:'Basket';const rank=bk.some(k=>P[k].m);
+$('items').innerHTML=bk.length?bk.map((k,i)=>`<div class="row"><div><img src="img/${P[k].i}-s.webp" alt=""></div><span>${P[k].n}<small>${gbp(P[k].p)}${P[k].m?' a month':''}</small></span><button class="x" data-rm="${i}" aria-label="Remove ${P[k].n}">Remove</button></div>`).join('')+(swapped?'<p class="fine">You only need one rank, so we swapped the other one out.</p>':''):'<p style="margin-top:14px">Your basket is empty.</p>';
+$('foot').innerHTML=bk.length&&ready==1?`<p class="tot"><span>Total</span><span>${gbp(bk.reduce((a,k)=>a+P[k].p,0))}</span></p><p class="fine">${tax?'Tax is included. ':''}Tebex confirms the final price before you pay.${rank?' Your rank renews every month until you cancel.':''}</p>${CAN?`<form id="f"><label class="nm" for="name">Minecraft name (Java)</label><p class="fine" style="margin-top:2px">Buying for a friend? Type their name.</p><input id="name" name="ign" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" value="${esc(name)}"><p class="err" id="err" role="alert" hidden></p><button id="pay">Go to checkout</button></form>`:'<p class="nm">The store isn’t open yet, so you can’t check out.</p>'}`:''};
+const show=o=>{const d=$('sheet');if(o&&!d.open)d.showModal();if(!o&&d.open)d.close()};
 const fail=m=>{const e=$('err');if(e){e.textContent=m;e.hidden=false}};
 const pay=async()=>{if(busy)return;name=$('name').value.trim();if(!/^\w{3,16}$/.test(name)){fail('Type your Minecraft name. It has 3 to 16 letters, numbers or underscores.');$('name').focus();return}
 save('name',name);busy=true;$('err').hidden=true;$('pay').disabled=true;$('pay').textContent='One moment';
@@ -117,17 +95,18 @@ const url=d.links&&d.links.checkout||(await call(`accounts/${TOKEN}/baskets/${id
 if(!/^https:\/\/([\w-]+\.)*tebex\.(io|store)\//.test(url))throw new Error('link');
 location.href=url}
 catch(e){busy=false;basket();fail(/username/i.test(e.tebex||'')?'We couldn’t find that Minecraft name. Check the spelling and try again.':'The checkout didn’t open, and you haven’t been charged. Try again in a minute.')}};
-const go=()=>{const h=location.hash.slice(1)||'home',k=V[h]||P[h]?h:'home';if(k=='thanks'){bk=[];basket()}document.body.className=k=='home'?k:'';$('m').innerHTML=P[k]?pack(k):V[k]();const cur=R.includes(k)?'ranks':G.includes(k)?'gems':k;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
-const redraw=()=>{const y=scrollY;go();scrollTo(0,y)};
+let at='';
+const go=()=>{const h=location.hash.slice(1),v=h=='thanks'?'thanks':'shop';if(v=='thanks'){bk=[];basket()}if(v!=at){at=v;$('m').innerHTML=v=='thanks'?thanks():shop();const t=h&&$(h);if(v=='thanks'||!t)scrollTo(0,0);else t.scrollIntoView()}};
+const redraw=()=>{if(at!='shop')return;for(const k in P){const c=$(k);c.querySelector('.pr').outerHTML=price(k);c.querySelector('[data-add]').outerHTML=btn(k)}};
 document.addEventListener('click',e=>{if(busy)return;const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
 if(a){const k=a.dataset.add;swapped=false;if(!bk.includes(k)){if(P[k].m&&bk.some(x=>P[x].m)){bk=bk.filter(x=>!P[x].m);swapped=true}bk.push(k)}basket();redraw();show(true)}
 if(r){swapped=false;bk.splice(+r.dataset.rm,1);basket();redraw();$('close').focus()}if(e.target==$('sheet'))show(false)});
 document.addEventListener('submit',e=>{e.preventDefault();pay()});
 document.addEventListener('input',e=>{if(e.target.id=='name')name=e.target.value.trim()});
-$('open').onclick=()=>show(true);$('close').onclick=()=>show(false);addEventListener('keydown',e=>e.key=='Escape'&&$('sheet').classList.contains('on')&&show(false));
-addEventListener('hashchange',()=>{go();scrollTo(0,0)});
+$('open').onclick=()=>show(true);$('close').onclick=()=>show(false);
+addEventListener('hashchange',go);
 addEventListener('pageshow',e=>{if(e.persisted){busy=false;basket()}});
-if(!OPEN){$('note').hidden=false;$('note').textContent=TEST?'Test mode. The checkout is switched on for this address only.':'The store opens on launch day. Have a look round until then.'}
+if(!OPEN){$('note').hidden=false;$('note').textContent=TEST?'Test mode. The checkout is switched on for this address only.':'Opening soon. You can look round, but you can’t buy yet.'}
 go();basket();
 call(`accounts/${TOKEN}/categories?includePackages=1`).then(cs=>{const live=new Map(cs.flatMap(c=>c.packages).map(p=>[p.id,p]));
 for(const k in P){const p=live.get(P[k].id);if(p){P[k].p=p.total_price;CUR=p.currency;if(p.sales_tax>0)tax=true}}ready=1;bk=bk.filter(k=>P[k].p!=null)}).catch(()=>{ready=2;$('note').hidden=false;$('note').textContent='Prices didn’t load. Refresh the page to try again.'}).finally(()=>{basket();redraw()});
