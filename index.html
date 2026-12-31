@@ -6,47 +6,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--ink:#1B120A;--soft:#5E554C;--line:#DDD9D4;--must:#FFC61A;--sky:#B7D0FF;--top:#8DB0FF;--chat:#2A2521;--dark:#231A13;--g:max(20px,calc(50vw - 580px))}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif}
-img{display:block;max-width:100%}p,h1,h2,h3,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}
-h2{font-size:clamp(34px,4vw,46px);font-weight:750;letter-spacing:-.025em;line-height:1.1}h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-button{font:650 17px/1 Onest,sans-serif;background:var(--must);color:var(--ink);border:0;border-radius:0;min-height:50px;padding:0 20px 3px;cursor:pointer;box-shadow:inset 0 -5px #DB9B00}button:active{box-shadow:inset 0 3px #DB9B00;padding:3px 20px 0}
-button:hover{background:#F2B500}button[aria-pressed=true]{background:#5A9E2F;color:#0C1A04;box-shadow:inset 0 -5px #3F7A1C}button:disabled{background:#E8E5E1;color:#6B635B;cursor:default;box-shadow:none}
+:root{color-scheme:light;--ink:#1B120A;--soft:#5E554C;--line:#DDD9D4;--must:#FFC61A;--sky:#B7D2FF;--dark:#231A13;--g:max(20px,calc(50vw - 540px));--drop:cubic-bezier(.5,0,.9,.6)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:68px;interpolate-size:allow-keywords}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+img,canvas{display:block}p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}
+h2{font-size:clamp(36px,4.4vw,54px);font-weight:750;letter-spacing:-.03em;line-height:1.1;text-align:center}h3{font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+button{font:650 17px/1 Onest,sans-serif;background:var(--must);color:var(--ink);border:0;border-radius:0;min-height:50px;padding:0 24px 3px;cursor:pointer;box-shadow:inset 0 -5px #DB9B00;transition:background .15s}button:active{box-shadow:inset 0 3px #DB9B00;padding:3px 24px 0}
+button:hover{background:#FFD44F}button[aria-pressed=true]{background:#6DB53A;box-shadow:inset 0 -5px #4A8A20}button:disabled{background:#E8E5E1;color:#6B635B;cursor:default;box-shadow:none}
 :focus-visible{outline:3px solid #1F5FD6;outline-offset:3px}
-.note{background:var(--ink);color:#fff;font-size:15px;text-align:center;padding:8px 20px}
-header{position:sticky;top:0;z-index:2;background:var(--top);padding:0 var(--g);height:68px;display:flex;align-items:center;gap:30px}
-header img{width:40px;height:40px}
-nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:2px}header button{min-height:44px}
-.town{width:100%;aspect-ratio:2400/1232;object-fit:cover;background:#A9C8FF}
-section{padding:72px var(--g) 0}.lead{color:var(--soft);font-size:18px;max-width:58ch;margin-top:10px}
-#ranks{padding:0 10vw}#ranks>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ranks>.lead{text-align:center;margin:36px auto 0}.ranks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0}.rank{padding:0 clamp(14px,1.6vw,34px)}.rank .art{display:none}.rank{display:grid;grid-template-rows:subgrid;grid-row:span 9}
-.art{background:var(--sky);display:grid;place-items:end center;height:250px;padding-top:26px}.art img{height:212px;width:auto;object-fit:contain}
-.rank h3{margin-top:28px;font-size:clamp(23px,2.1vw,34px);font-weight:750;letter-spacing:-.02em}.pr{font-size:17px;color:var(--soft);margin:2px 0 16px}.pr b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.chat{background:var(--chat);color:#fff;font-weight:550;padding:9px 14px;margin-top:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.plus{color:#FFFF55}.hot{color:#FFAA00}.extra{background:linear-gradient(90deg,#ffee33,#ff7700);-webkit-background-clip:text;background-clip:text;color:transparent}
-.perks{margin-top:6px;display:grid;grid-template-rows:subgrid;grid-row:span 5}.perks div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.perks dt{color:var(--soft);flex:none}.perks dd{text-align:right;font-weight:550}
-#gems{background:var(--dark);color:#fff;margin-top:72px;padding-bottom:80px}#gems .lead,#gems .pr,.spend p{color:#CFC5BA}#gems .pr b{color:#fff}#gems button:disabled{background:#4A4037;color:#CFC5BA}#gems :focus-visible{outline-color:#fff}.gems{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}.gem .art{height:215px;padding:0;background:none;place-items:end start}.gem .art img{height:auto;width:var(--w)}.gem h3{margin-top:22px}.gem button{width:100%}
-.spend{margin-top:72px}.spend h3{font-size:28px}.spend p{margin-top:8px;max-width:70ch}
-.items{display:grid;grid-template-columns:repeat(8,1fr);gap:24px 16px;margin:26px 0}.items i{display:block;width:100%;max-width:112px;aspect-ratio:1;background:url(img/items.webp) calc(var(--n)*100%/7) 0/800% 100%;image-rendering:pixelated}.items li{font-size:16px;line-height:1.3;color:#CFC5BA}.items b{display:block;margin-top:10px;color:var(--must);font-size:18px;font-weight:700}
-.help{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px;align-items:start}details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;line-height:1;font-weight:400}details[open] summary:after{content:"\2212"}details p{padding:0 40px 20px 0;color:var(--soft);max-width:62ch}
-footer{margin-top:88px;padding:36px var(--g) 44px;background:var(--must);font-size:15px}footer p{max-width:78ch;margin-bottom:10px}footer ul{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:18px}
-.thanks{min-height:60vh}.thanks p{font-size:19px;margin:16px 0 0;max-width:56ch}.thanks a{display:inline-block;margin-top:26px;font-weight:600}
-dialog{margin:0 0 0 auto;border:0;padding:0;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--ink)}dialog::backdrop{background:rgba(27,18,10,.55)}
+.note{background:var(--ink);color:#fff;font-size:15px;text-align:center;padding:7px 20px}
+header{position:sticky;top:0;z-index:3;background:#8DB0FF;padding:0 var(--g);height:68px;display:flex;align-items:center;gap:30px}header img{width:40px;height:40px}header>a:hover img{animation:wag .5s}
+nav{display:flex;gap:28px;margin-left:auto}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:2px}header button{min-height:44px}
+.hero{position:relative;overflow:hidden;aspect-ratio:2400/752;background:linear-gradient(#8DB0FF,var(--sky) 40%)}
+.cl{position:absolute;left:0;top:0;width:200%;height:62%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' fill='%23fff' shape-rendering='crispEdges'%3E%3Cpath d='M80 60h180v16h60v16H40V76h40zM1130 40h210v16h70v16h-330V56h50zM640 190h150v14h40v14H590v-14h50z'/%3E%3C/svg%3E") 0 0/50% auto;opacity:.6;animation:drift 110s linear infinite}
+.cl+.cl{top:22%;opacity:.35;background-size:33.333% auto;animation:drift3 130s linear infinite}
+.town{position:absolute;left:0;bottom:0;width:100%}.logo{position:absolute;left:11.4%;top:8%;width:39%}.logo img{width:100%}.logo img+img{margin-top:.2%}
+section{padding:84px var(--g) 0}.lead{color:var(--soft);font-size:18px;text-align:center;margin-top:10px}
+#ranks{padding-left:0;padding-right:0;scroll-margin-top:-20px}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--g);position:relative;margin-top:26px}.ranks:before{content:"";position:absolute;left:0;right:0;top:232px;height:84px;background:url(img/grass.webp) 50% 0/auto 100% repeat-x}
+.rank,.gem{text-align:center}.rank{position:relative;padding:0 22px}.stage{position:relative;height:326px;cursor:pointer}.stage>div{position:absolute;left:50%;bottom:38px;width:320px;height:260px;margin-left:-160px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.stage img{position:absolute;left:50%;bottom:8px;height:232px;margin-left:-57px;transform-origin:50% 100%}
+.sum{color:var(--soft);max-width:27ch;margin:8px auto 14px;min-height:3em}.pr{color:var(--soft);margin:0 0 16px}.pr b{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;padding:17px 0;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:hover:after{color:#B07A00}summary:after{content:"+";font-size:26px;line-height:1;font-weight:400;transition:rotate .25s}details[open]>summary:after{rotate:45deg}
+details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}details[open]::details-content{height:auto}
+.cmp{border:0;margin:34px var(--g) 0}.cmp>summary{justify-content:center;width:max-content;margin:auto;gap:12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px}th,td{padding:14px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}tbody th{color:var(--soft)}thead th{font-weight:700;border:0}td{font-weight:550}
+.chat{display:inline-block;background:var(--ink);padding:3px 9px;max-width:100%}.plus{color:#FFFF55}.hot{color:#FFAA00}.extra span{background:linear-gradient(90deg,#ffee33,#ff7700);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gems{background:var(--dark);color:#fff;margin-top:84px;padding-bottom:92px}#gems .lead,#gems .pr{color:#CFC5BA}#gems .pr b{color:#fff}#gems button:disabled{background:#4A4037;color:#CFC5BA}#gems :focus-visible{outline-color:#fff}
+.gems{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:44px}.pile{container-type:inline-size;position:relative;height:132px;cursor:pointer;margin-bottom:22px}.pile i{position:absolute;width:16.2cqw;aspect-ratio:186/149;background:url(img/gem.webp) 0 0/100% 100%;left:calc(50% + var(--x)*16.2cqw - 8.1cqw);bottom:calc(var(--y)*16.2cqw)}.gem .pr{margin:2px 0 16px}.gem button{padding-left:20px;padding-right:20px}
+.spend{margin-top:84px;text-align:center}.items{display:grid;grid-template-columns:repeat(8,1fr);gap:26px 18px;margin-top:28px}.items i{display:block;width:100%;aspect-ratio:1;background:url(img/items.webp) calc(var(--n)*100%/7) 0/800% 100%;image-rendering:pixelated}.items b{display:block;margin-top:10px;color:var(--must);font-weight:700;line-height:1.3}.items li{font-size:16px;line-height:1.35;color:#CFC5BA}.items li:hover i{animation:nudge .35s}
+.help{max-width:calc(720px + 2*var(--g));max-width:760px;margin:auto;padding-left:20px;padding-right:20px}.help>div{margin-top:20px}.help details p{padding:0 40px 20px 0;color:var(--soft)}
+footer{margin-top:96px;padding:34px var(--g) 40px;background:var(--must);font-size:15px;text-align:center}footer p{max-width:84ch;margin:0 auto 8px}footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-bottom:16px}
+.thanks{min-height:60vh;text-align:center}.thanks h1{font-size:46px;letter-spacing:-.025em}.thanks p{font-size:19px;margin:16px auto 0;max-width:56ch}.thanks a{display:inline-block;margin-top:26px;font-weight:600}
+dialog{margin:0 0 0 auto;border:0;padding:0;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--ink)}dialog[open]{animation:slide .28s cubic-bezier(.2,.8,.3,1)}dialog::backdrop{background:rgba(27,18,10,.55)}dialog[open]::backdrop{animation:fade .28s}
 .bk{min-height:100%;padding:24px;display:flex;flex-direction:column}.bk>div:first-child{display:flex;justify-content:space-between;align-items:center}.bk h2{font-size:28px}#items{flex:1;margin-top:8px}
 .row{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.row div{width:68px;height:68px;flex:none;background:var(--sky);display:grid;place-items:center}.row img{max-width:50px;max-height:54px}.row span{flex:1;font-weight:650}.row small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
 .x{box-shadow:none!important;background:none;font-weight:500;font-size:16px;text-decoration:underline;padding:0 8px;min-height:44px}.x:hover{background:#F1EFEC}
 .tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;padding-top:18px}.fine{font-size:15px;color:var(--soft);margin-top:8px}.nm{display:block;font-weight:600;margin-top:18px}#name{width:100%;height:50px;margin-top:6px;padding:0 14px;font:400 18px Onest,sans-serif;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}.err{color:#A3180A;font-weight:550;margin-top:10px}#pay{width:100%;margin-top:14px}
-@media(min-width:901px){#ranks,.rank{scroll-margin-top:24vw}.rank h3,.rank .pr{text-align:center}}
-@media(min-width:901px){header{padding:0 11.6vw}}@media(min-width:901px) and (max-width:1250px){.perks div{display:block}.perks dd{text-align:left}}
-@media(max-width:900px){.town{aspect-ratio:1080/790}#ranks{padding:44px var(--g) 0}#ranks>h2{position:static;width:auto;height:auto;clip-path:none}#ranks>.lead{text-align:left;margin-top:32px}.ranks{grid-template-columns:1fr;gap:48px;margin-top:24px}.rank{padding:0}.rank,.perks{display:block}.rank .art{display:grid}.rank h3{margin-top:18px}.rank button{width:100%}.gems{grid-template-columns:1fr 1fr;gap:36px 20px}.gem .art{height:auto;aspect-ratio:1.35}.items{grid-template-columns:repeat(4,1fr)}.help{grid-template-columns:1fr}}
-@media(max-width:600px){section{padding-top:52px}header{gap:14px;height:60px}nav{gap:18px;margin:0 auto 0 4px}header button{padding:0 14px 3px}.rank .art{height:200px}.rank .art img{height:166px}.gem h3{font-size:20px}.gem button{padding:0 8px 3px;font-size:16px}.items{gap:22px 12px}.items li{font-size:14px}footer{margin-top:60px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fly{position:fixed;z-index:9;pointer-events:none;margin:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes drift{to{transform:translateX(-50%)}}@keyframes drift3{to{transform:translateX(-33.333%)}}@keyframes slide{from{transform:translateX(100%)}}@keyframes fade{from{opacity:0}}
+@keyframes wag{25%{rotate:-14deg}75%{rotate:12deg}}@keyframes nudge{40%{transform:translateY(-8px)}}
+@keyframes land{0%{transform:translateY(-130%);opacity:0;animation-timing-function:var(--drop)}20%{opacity:1}60%{transform:none;animation-timing-function:ease-out}68%{transform:scale(1.1,.86)}80%{transform:translateY(-7%) scale(.97,1.04)}92%{transform:scale(1.03,.97)}}
+@keyframes hop{0%{transform:scale(1.08,.88)}40%{transform:translateY(-16%) scale(.96,1.05)}75%{transform:scale(1.07,.9)}}
+@keyframes gem{0%{transform:translateY(-220px);opacity:0;animation-timing-function:var(--drop)}30%{opacity:1}70%{transform:none;animation-timing-function:ease-out}84%{transform:translateY(-9px)}}
+@keyframes bump{35%{transform:scale(1.14)}70%{transform:scale(.96)}}
+@media(max-width:1000px){.items{grid-template-columns:repeat(4,1fr);max-width:520px;margin-left:auto;margin-right:auto}.gems{grid-template-columns:1fr 1fr;gap:44px 20px;max-width:640px;margin-left:auto;margin-right:auto}}
+@media(max-width:800px){.hero{aspect-ratio:1/.98}.cl{width:500%}.town{width:215%;left:-87%}.logo{left:6%;top:4%;width:88%}.ranks{display:block;padding:0}.ranks:before{display:none}.rank{padding:0 0 48px}.stage:before{content:"";position:absolute;left:0;right:0;top:232px;height:84px;background:url(img/grass.webp) 50% 0/auto 100% repeat-x}.rank button{width:calc(100% - 40px);max-width:360px}.sum{min-height:0}.cmp{margin-top:0}th,td{padding:12px 6px;font-size:15px}tbody th{display:block;width:300%;border:0;padding-bottom:0}tbody td{border:0;padding-top:2px}tbody tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}thead tr{display:grid;grid-template-columns:repeat(3,1fr)}thead th:first-child{display:none}thead,tbody,table{display:block}.chat{padding:2px 6px;font-size:14px}}
+@media(max-width:600px){section{padding-top:60px}header{gap:14px;height:60px;padding:0 20px}nav{gap:18px;margin:0 auto 0 4px}header button{padding:0 14px 3px}.pile{height:112px}.gem h3{font-size:20px}.gem button{font-size:16px}.items{gap:22px 14px}.items li{font-size:15px}#gems{margin-top:60px;padding-bottom:64px}.spend{margin-top:64px}footer{margin-top:64px}}
+@media(prefers-reduced-motion:no-preference){.logo img{animation:land .8s both}.logo img+img{animation-delay:.18s}.wait img,.wait i{opacity:0}.in .stage img{animation:land .7s both;animation-delay:calc(var(--d)*.16s)}.in .pile i{animation:gem .6s both;animation-delay:calc(var(--d)*1s)}.stage.hop img{animation:hop .5s!important}.pile.hop i{animation:nudge .35s!important;animation-delay:calc(var(--h)*1s)!important}.bump{animation:bump .4s}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after,::backdrop{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <p class="note" id="note" hidden></p>
 <header><a href="#home" aria-label="Mustard SMP store, top of page"><img src="img/icon.png" alt=""></a><nav><a href="#ranks">Ranks</a><a href="#gems">Gems</a><a href="#help">Help</a></nav><button id="open">Basket</button></header>
-<main id="m"></main>
-<footer><ul><li><a href="https://checkout.tebex.io/payment-history">Your purchases</a></li><li><a href="https://checkout.tebex.io/terms">Terms</a></li><li><a href="https://checkout.tebex.io/privacy">Privacy</a></li><li><a href="https://checkout.tebex.io/impressum">About Tebex</a></li></ul><p>Payments are taken by Tebex, who sell these items for us and send your receipt. Under 18? Ask the person who pays the bills first.</p><p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+<main id="m"></main><p class="vh" id="say" role="status"></p>
+<footer><ul><li><a href="https://checkout.tebex.io/payment-history">Your purchases</a></li><li><a href="https://checkout.tebex.io/terms">Terms</a></li><li><a href="https://checkout.tebex.io/privacy">Privacy</a></li><li><a href="https://checkout.tebex.io/impressum">About Tebex</a></li></ul><p>Tebex sells these items for us and takes the payment. Under 18? Ask the person who pays the bills first.</p><p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
 <dialog id="sheet" aria-labelledby="bt"><div class="bk"><div><h2 id="bt">Basket</h2><button class="x" id="close">Close</button></div><div id="items"></div><div id="foot"></div></div></dialog>
 <script>{
 /* SETTINGS. Set OPEN to true on launch day. Until then only the ?test address can reach the checkout.
@@ -54,28 +67,46 @@ dialog{margin:0 0 0 auto;border:0;padding:0;width:min(440px,100%);max-width:none
 const OPEN=false,TOKEN='15py8-2ddc9cc4dd7b634170416108b51a8f6560263166';
 const TEST=new URLSearchParams(location.search).has('test'),CAN=OPEN||TEST;
 const P={
-'mustard-plus':{n:'Mustard Plus',id:7933025,m:1,i:'plus',c:'plus',tag:'[+]',l:[['Free gems','1 every 5 minutes'],['Homes','4'],['Weekly kit','None'],['Coloured item names','No'],['Joining a full server','Before players with no rank']]},
-'mustard-hot':{n:'Mustard Hot',id:7933031,m:1,i:'hot',c:'hot',tag:'[++]',l:[['Free gems','1 every 4 minutes'],['Homes','5'],['Weekly kit','8 golden apples, 16 ender pearls, 32 XP bottles'],['Coloured item names','Yes'],['Joining a full server','Before Plus']]},
-'mustard-extra-hot':{n:'Mustard Extra Hot',id:7933028,m:1,i:'extra',c:'extra',tag:'[+++]',l:[['Free gems','1 every 3 minutes'],['Homes','6'],['Weekly kit','8 golden apples, 32 ender pearls, 32 XP bottles, 1 totem of undying'],['Coloured item names','Yes'],['Joining a full server','Before everyone else']]},
-'4000-gems':{n:'4,000 gems',id:7933038,i:'g1',w:39},'10000-gems':{n:'10,000 gems',id:7933043,i:'g2',w:58},'20000-gems':{n:'20,000 gems',id:7933045,i:'g3',w:85},'40000-gems':{n:'40,000 gems',id:7933047,i:'g4',w:100}};
+'mustard-plus':{n:'Mustard Plus',id:7933025,m:1,i:'plus',b:'plus-s',s:'A free gem every 5 minutes, 4 homes and a yellow name.'},
+'mustard-hot':{n:'Mustard Hot',id:7933031,m:1,i:'hot',b:'hot-b',s:'A free gem every 4 minutes, 5 homes and a weekly kit.'},
+'mustard-extra-hot':{n:'Mustard Extra Hot',id:7933028,m:1,i:'extra',b:'extra-b',s:'A free gem every 3 minutes, 6 homes and the biggest weekly kit.'},
+'4000-gems':{n:'4,000 gems',id:7933038,i:'g1',t:[2]},'10000-gems':{n:'10,000 gems',id:7933043,i:'g2',t:[3]},'20000-gems':{n:'20,000 gems',id:7933045,i:'g3',t:[4]},'40000-gems':{n:'40,000 gems',id:7933047,i:'g4',t:[4,4]}};
+const CMP=[['Your name in chat','<span class="chat plus">[+] You</span>','<span class="chat hot">[++] You</span>','<span class="chat extra"><span>[+++] You</span></span>'],['Free gems while you play','1 every 5 minutes','1 every 4 minutes','1 every 3 minutes'],['Homes','4','5','6'],['Weekly kit','None','8 golden apples<br>16 ender pearls<br>32 XP bottles','8 golden apples<br>32 ender pearls<br>32 XP bottles<br>1 totem of undying'],['Coloured item names','No','Yes','Yes'],['Joining a full server','Before players with no rank','Before Plus','Before Hot']];
 let bk=[],CUR='GBP',ready=0,tax=false;
 const R=Object.keys(P).filter(k=>P[k].m),G=Object.keys(P).filter(k=>!P[k].m),gbp=v=>v==null?'':(CUR=='GBP'?'£':CUR+' ')+v.toFixed(2),$=i=>document.getElementById(i);
-const PL=[['Netherite sword','10,000'],['Netherite spear','10,000'],['Mace','13,000'],['Each piece of netherite armour','10,000'],['Netherite pickaxe','7,000'],['Netherite shovel','5,000'],['Netherite axe','4,000'],['Totem of undying','3,000']];
+const PL=[['Sword','10,000'],['Spear','10,000'],['Mace','13,000'],['Armour piece','10,000'],['Pickaxe','7,000'],['Shovel','5,000'],['Axe','4,000'],['Totem','3,000']];
 const FAQ=[['I paid and nothing arrived','Purchases usually arrive within a few minutes, even if you’re offline. After 10 minutes, message us on Discord with your Minecraft name and the ID on your Tebex receipt.'],
-['How do I cancel a rank?','Cancel it in <a href="https://checkout.tebex.io/payment-history">your Tebex purchases</a>. You keep the rank until the time you’ve paid for runs out.'],
-['Can I move up to a better rank?','Yes. Buy the better one, then cancel the old one in <a href="https://checkout.tebex.io/payment-history">your Tebex purchases</a>, or you’ll pay for both.'],
+['How do I cancel or change a rank?','Cancel it in <a href="https://checkout.tebex.io/payment-history">your Tebex purchases</a>. You keep the rank until the time you’ve paid for runs out. To move up, buy the better rank and then cancel the old one, or you’ll pay for both.'],
 ['What do I keep when a rank ends?','Your gems and everything you bought with them. Your name colour, weekly kit, coloured item names and place in the queue stop. Extra homes lock until you have a rank again.'],
+['Are there limits on gems?','You can buy one of each item a week, or two totems. Nothing is stronger than gear you could make yourself. Gems can’t be traded or swapped for cash.'],
 ['Can I lose what I buy?','Items, yes. Gear, totems and kit items drop when you die and can be raided. Your gems and your rank are safe.'],
 ['How do refunds work?','Message us on Discord if something didn’t arrive, or if someone paid without permission. A refund takes back what that payment gave.']];
 const price=k=>`<p class="pr">${ready==1?P[k].p==null?'Not on sale right now':`<b>${gbp(P[k].p)}</b>${P[k].m?' a month':''}`:ready?'Price unavailable':'Loading price'}</p>`;
-const btn=k=>{const on=bk.includes(k);return `<button data-add="${k}" aria-pressed="${on}" aria-label="${on?P[k].n+', in your basket':'Add '+P[k].n+' to basket'}"${ready==1&&P[k].p!=null?'':' disabled'}>${on?'In your basket':'Add to basket'}</button>`};
-const art=k=>`<div class="art"${P[k].w?` style="--w:${P[k].w}%"`:''}><img src="img/${P[k].i}-s.webp" alt=""></div>`;
-const shop=()=>`<h1 id="home"><picture><source media="(max-width:900px)" srcset="img/town-phone.webp"><img class="town" src="img/hero.webp" alt="Mustard SMP store"></picture></h1>
-<section id="ranks"><h2>Ranks</h2><div class="ranks">${R.map(k=>{const q=P[k];return `<article class="rank" id="${k}">${art(k)}<h3>${q.n}</h3>${price(k)}${btn(k)}<p class="chat"><span class="${q.c}">${q.tag} YourName</span></p><dl class="perks">${q.l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></article>`}).join('')}</div><p class="lead">Ranks are paid monthly. Cancel any time.</p></section>
-<section id="gems"><h2>Mustard Gems</h2><p class="lead">Spend them in the game with /shop. Every pack costs the same per gem.</p><div class="gems">${G.map(k=>`<article class="gem" id="${k}">${art(k)}<h3>${P[k].n}</h3>${price(k)}${btn(k)}</article>`).join('')}</div>
-<div class="spend"><h3>What gems buy</h3><ul class="items">${PL.map(([a,b],n)=>`<li><i style="--n:${n}"></i><b>${b}</b>${a}</li>`).join('')}</ul><p>You can buy one of each a week, or two totems. Nothing is stronger than gear you could make yourself.</p><p>You can earn gems for free too: type /afk to get 1 a minute. They can’t be traded or swapped for cash.</p></div></section>
+const btn=k=>{const on=bk.includes(k);return `<button data-add="${k}" aria-pressed="${on}" aria-label="${on?P[k].n+' is in your basket. Open basket':'Add '+P[k].n+' to basket'}"${ready==1&&P[k].p!=null?'':' disabled'}>${on?'In your basket':'Add to basket'}</button>`};
+/* A pile is layers of triangles, one gem for every 1,000. */
+const pile=k=>{let h='',n=0;const T=P[k].t;T.forEach((s,p)=>{const ox=T.length>1?(p?1.12:-1.12):0,oy=T.length>1&&p?-.06:0;for(let L=0;L<s;L++)for(let r=0;r<s-L;r++){const c=s-L-r;for(let i=0;i<c;i++){h+=`<i style="--x:${((i-(c-1)/2)*.94+ox).toFixed(2)};--y:${(L*.62+.13*(s-1)-.13*r-L*.07+oy+.06).toFixed(2)};--d:${(n*(T.length>1?.022:.035)).toFixed(2)};--h:${(L*.05).toFixed(2)}"></i>`;n++}}});return h};
+const shop=()=>`<h1 class="hero" id="home"><span class="vh">Mustard SMP store</span><span class="cl"></span><span class="cl"></span><img class="town" src="img/town.webp" alt=""><span class="logo"><img src="img/mustard.webp" alt=""><img src="img/smp.webp" alt=""></span></h1>
+<section id="ranks"><h2>Ranks</h2><p class="lead">Paid monthly. Cancel any time.</p><div class="ranks wait">${R.map((k,n)=>{const q=P[k];return `<article class="rank" id="${k}" style="--d:${n}"><div class="stage"><div><canvas width="48" height="39" data-fire="${n}b"></canvas><img src="img/${q.b}.webp" alt=""><canvas width="48" height="39" data-fire="${n}f"></canvas></div></div><h3>${q.n}</h3><p class="sum">${q.s}</p>${price(k)}${btn(k)}</article>`}).join('')}</div>
+<details class="cmp"><summary>Compare ranks</summary><table><thead><tr><th><span class="vh">Perk</span></th>${R.map(k=>`<th scope="col">${P[k].n.replace('Mustard ','')}</th>`).join('')}</tr></thead><tbody>${CMP.map(([a,...b])=>`<tr><th scope="row">${a}</th>${b.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></details></section>
+<section id="gems"><h2>Mustard Gems</h2><p class="lead">Spend them in the game with /shop, or earn them free with /afk.</p><div class="gems wait">${G.map(k=>`<article class="gem" id="${k}"><div class="pile">${pile(k)}</div><h3>${P[k].n}</h3>${price(k)}${btn(k)}</article>`).join('')}</div>
+<div class="spend"><h3>What gems buy</h3><ul class="items">${PL.map(([a,b],n)=>`<li><i style="--n:${n}"></i><b>${b}</b>${a}</li>`).join('')}</ul></div></section>
 <section id="help" class="help"><h2>Help</h2><div>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
-const thanks=()=>`<section class="thanks"><h1><span style="font-size:46px;letter-spacing:-.025em">Thank you</span></h1><p>Your purchase usually arrives within a few minutes, even if you’re offline. Tebex will email your receipt.</p><p>Nothing after 10 minutes? Message us on Discord with your Minecraft name and the ID on your receipt.</p><a href="#home">Back to the store</a></section>`;
+/* Pixel fire. Each flame: middle, height and width in pixels, and its own timing. */
+const FIRE={'1b':[[7,14,12,0],[41,15,12,2]],'1f':[[15,8,8,1],[34,9,8,3]],'2b':[[8,24,16,0],[41,26,16,2],[15,29,14,4],[34,28,14,1]],'2f':[[6,13,12,3],[42,14,12,5],[15,9,9,1],[33,10,9,2]]};
+const HOT=[['#FF7A14',1],['#FF9D1F',.74],['#FFD23E',.5],['#FFF3B0',.28]],XH=[['#E5260C',1],['#FF6A00',.76],['#FFC61A',.5],['#FFF3B0',.27]];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const burn=(c,f)=>{const key=c.dataset.fire,L=FIRE[key];if(!L)return;const g=c.getContext('2d'),B=37;g.clearRect(0,0,48,39);
+for(const [x,h0,w0,s] of L){const h=h0*(1+.13*Math.sin(f*.9+s*2)+.07*Math.sin(f*1.7+s*5)),lean=Math.sin(f*.55+s*3);
+for(const [col,k] of key[0]=='1'?HOT:XH){g.fillStyle=col;const H=Math.round(h*k),W=w0*(.35+.65*k);for(let y=0;y<H;y++){const st=Math.floor(y/2)*2/H,half=W/2*(st<.2?.9+st*.5:Math.pow(1-(st-.2)/.9,.85)),wob=Math.round(lean*st*st*1.6);const q=Math.max(1,Math.round(half));g.fillRect(x+wob-q,B-y,q*2,1)}}}};
+let fires=[],tick=0;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(t.matches('.stage'))t.lit=e.isIntersecting;else if(e.isIntersecting){t.classList.replace('wait','in');seen.unobserve(t)}}),{rootMargin:'0px 0px -12% 0px'});
+const wake=()=>{seen.disconnect();document.querySelectorAll('.wait,.stage').forEach(x=>seen.observe(x));fires=[...document.querySelectorAll('[data-fire]')];fires.forEach(c=>burn(c,3));if(still)document.querySelectorAll('.wait').forEach(x=>x.classList.remove('wait'))};
+if(!still)setInterval(()=>{if(document.hidden)return;tick++;fires.forEach(c=>c.closest('.stage').lit&&burn(c,tick*.55))},95);
+const hop=x=>{x.classList.remove('hop');void x.offsetWidth;x.classList.add('hop')};
+const bump=()=>{const b=$('open');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
+const fly=k=>{if(still)return;const from=$(k).querySelector('.stage img,.pile').getBoundingClientRect(),to=$('open').getBoundingClientRect(),im=new Image;im.src=`img/${P[k].i}-s.webp`;im.className='fly';const h=Math.min(120,from.height);im.style.cssText=`height:${h}px;left:${from.left+from.width/2}px;top:${from.top+from.height/2-h/2}px`;document.body.append(im);
+const dx=to.left+to.width/2-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;im.animate([{transform:'translate(-50%,0)'},{transform:`translate(calc(-50% + ${dx*.45}px),${Math.min(dy,0)*.75-70}px) scale(.8)`,offset:.5},{transform:`translate(calc(-50% + ${dx}px),${dy}px) scale(.15)`,opacity:.7}],{duration:620,easing:'cubic-bezier(.4,.1,.5,1)'}).onfinish=()=>{im.remove();bump()}};
+const thanks=()=>`<section class="thanks"><h1>Thank you</h1><p>Your purchase usually arrives within a few minutes, even if you’re offline. Tebex will email your receipt.</p><p>Nothing after 10 minutes? Message us on Discord with your Minecraft name and the ID on your receipt.</p><a href="#home">Back to the store</a></section>`;
 const API='https://headless.tebex.io/api/',save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let name=load('name')||'',busy=false,swapped=false;
@@ -98,14 +129,16 @@ if(!/^https:\/\/([\w-]+\.)*tebex\.(io|store)\//.test(url))throw new Error('link'
 location.href=url}
 catch(e){busy=false;basket();fail(/username/i.test(e.tebex||'')?'We couldn’t find that Minecraft name. Check the spelling and try again.':'The checkout didn’t open, and you haven’t been charged. Try again in a minute.')}};
 let at='';
-const go=()=>{const h=location.hash.slice(1),v=h=='thanks'?'thanks':'shop';if(v=='thanks'){bk=[];basket()}if(v!=at){at=v;$('m').innerHTML=v=='thanks'?thanks():shop();const t=h&&$(h);if(v=='thanks'||!t)scrollTo(0,0);else t.scrollIntoView()}};
+const go=()=>{const h=location.hash.slice(1),v=h=='thanks'?'thanks':'shop';if(v=='thanks'){bk=[];basket()}if(v!=at){at=v;$('m').innerHTML=v=='thanks'?thanks():shop();wake();const t=h&&$(h);if(v=='thanks'||!t)scrollTo(0,0);else t.scrollIntoView()}};
 const redraw=()=>{if(at!='shop')return;for(const k in P){const c=$(k);c.querySelector('.pr').outerHTML=price(k);c.querySelector('[data-add]').outerHTML=btn(k)}};
 document.addEventListener('click',e=>{if(busy)return;const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
-if(a){const k=a.dataset.add;swapped=false;if(!bk.includes(k)){if(P[k].m&&bk.some(x=>P[x].m)){bk=bk.filter(x=>!P[x].m);swapped=true}bk.push(k)}basket();redraw();show(true)}
+const w=e.target.closest('.stage,.pile');if(w)hop(w);
+if(a){const k=a.dataset.add;if(bk.includes(k))return show(true);swapped=false;if(P[k].m&&bk.some(x=>P[x].m)){bk=bk.filter(x=>!P[x].m);swapped=true}bk.push(k);basket();redraw();$(k).querySelector('[data-add]').focus({preventScroll:true});$('say').textContent=P[k].n+' added to your basket.'+(swapped?' It replaced your other rank.':'');hop($(k).querySelector('.stage,.pile'));fly(k)}
 if(r){swapped=false;bk.splice(+r.dataset.rm,1);basket();redraw();$('close').focus()}if(e.target==$('sheet'))show(false)});
 document.addEventListener('submit',e=>{e.preventDefault();pay()});
 document.addEventListener('input',e=>{if(e.target.id=='name')name=e.target.value.trim()});
 $('open').onclick=()=>show(true);$('close').onclick=()=>show(false);
+document.addEventListener('pointerover',e=>{const w=e.pointerType=='mouse'&&e.target.closest('.stage,.pile');if(w&&!w.contains(e.relatedTarget)&&!w.closest('.wait'))hop(w)});
 addEventListener('hashchange',go);
 addEventListener('pageshow',e=>{if(e.persisted){busy=false;basket()}});
 if(!OPEN){$('note').hidden=false;$('note').textContent=TEST?'Test mode. The checkout is switched on for this address only.':'Opening soon. You can look round, but you can’t buy yet.'}
